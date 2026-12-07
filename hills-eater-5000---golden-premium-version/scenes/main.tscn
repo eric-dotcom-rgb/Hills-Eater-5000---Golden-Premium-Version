@@ -1,0 +1,94 @@
+[gd_scene format=3 uid="uid://csr7vu2gnnilr"]
+
+[ext_resource type="Script" uid="uid://pfo7myt06rce" path="res://scripts/motorbike.gd" id="1_o5qli"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_o5qli"]
+radius = 15.0
+height = 150.0
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_76q2l"]
+friction = 1.5
+bounce = 0.1
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_76q2l"]
+radius = 20.0
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_3okhi"]
+friction = 1.5
+bounce = 0.1
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_3okhi"]
+radius = 20.0
+
+[node name="Main" type="Node2D" unique_id=1142572074]
+
+[node name="terrain" type="StaticBody2D" parent="." unique_id=455149959]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="terrain" unique_id=1310253226]
+position = Vector2(-94, 179)
+polygon = PackedVector2Array(-47, 14, 196, 24, 232, -1, 281, -29, 381, -84, 484, -165, 565, -221, 703, -224, 766, -194, 850, -157, 988, -141, 1090, -171, 1164, -242, 1256, -326, 1388, -352, 1459, -318, 1580, -224, 1686, -194, 1829, -242, 1939, -307, 2087, -300, 2172, -240, 2245, -186, 2374, -121, 2464, -102, 2552, -112, 2622, -160, 2692, -276, 2731, -334, 2778, -356, 2879, -368, 2965, -342, 3039, -305, 3087, -257, 3161, -205, 3269, -178, 3361, -173, 3461, -176, 3511, -186, 3538, -208, 3585, -276, 3652, -393, 3731, -466, 3818, -461, 3876, -435, 3920, -431, 3953, -450, 4000, -474, 4047, -482, 4076, -463, 4108, -422, 4243.7617, -305.31238, 4473, -385, 4560, -359, 4687, -379, 4784, -461, 4872, -560, 5031, -598, 5244, -739, 5434, -796, 5582, -784, 6733, -549, 7940, -568, 8289, -727, 8574, -842, 9095, -810, 9600, -810, 10561, -1176, 11236, -1095, 11798, -1038, 12213, -932, 12433, -932, 12718, -973, 12962, -1062, 13149, -1233, 13369, -1331, 13621, -1323, 13947, -1306, 14175, -1445, 14354, -1632, 14598, -1632, 14850, -1575, 15233, -1494, 15616, -1347, 15868, -1192, 16356, -940, 16877, -973, 17293, -1119, 17586, -1363, 17946, -1584, 18381, -1767, 18550, -1784, 18609, -1863, 18717, -1827, 18978, -1705, 19205, -1811, 19694, -1868, 20044, -1811, 20500, -1624, 21118, -1583, 21550, -1518, 22266, -1673, 22673, -1632, 23487, -1665, 26257, -1506, 26573, -1644, 26937, -1782, 27321, -2022, 27883, -2153, 28225, -1982, 29039, -1974, 29405, -2201, 30630, -2885, 31328, -3146, 31886, -3216, 32968, -3914, 33648, -4001, 34678, -4054, 35742, -3391, 36161, -2658, 36807, -2169, 37714, -1785, 39442, -1733, 40262, -1855, 41082, -2030, 42007, -2274, 42635, -2640, 43246, -2972, 43944, -2937, 44676, -2728, 45479, -2606, 46317, -2553, 47158, -3004, 48084, -3604, 48690, -3670, 49231, -3338, 50190, -3391, 50871, -3164, 51813, -3705, 52546, -4195, 53462, -4392, 54625, -4201, 56258, -3453, 57958, -2977, 59250, -2195, 60474, -1719, 61222, -1209, 62004, 220, 62446, 1104, 63262, 1988, 64147, 2736, 64963, 3994, 65235, 4878, 65745, 5966, 66493, 9231, 66697, 12563, 68499, 15181, 69213, 16031, 70539, 17324, 71933, 18140, 73464, 18922, 76150, 19772, 79176, 20180, 83266, 20206, 85292, 19439, 87482, 19056, 89509, 18399, 91754, 17741, 93671, 17687, 95971, 15934, 98107, 15825, 100626, 15277, 104185, 13798, 106047, 13306, 108019, 14401, 109169, 17577, 112196, 19347, 138174, 18946, 96628, 28804, 63976, 23988, 57108, 22560, 58298, 6952, 51394, 518, 37330, 47, 33947, 86, 25514, 12, 17333, 216, 10837, 314, 4834, 202, 3715, 251, 2286, 276, 926, 265, 1, 265)
+
+[node name="motorbike whole" type="Node2D" parent="." unique_id=1123729980]
+
+[node name="motorbike" type="RigidBody2D" parent="motorbike whole" unique_id=1793721323]
+mass = 11.0
+script = ExtResource("1_o5qli")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="motorbike whole/motorbike" unique_id=1963865077]
+rotation = 1.5707964
+scale = Vector2(1, 0.7199999)
+shape = SubResource("CapsuleShape2D_o5qli")
+
+[node name="Camera2D" type="Camera2D" parent="motorbike whole/motorbike" unique_id=720963734]
+zoom = Vector2(1.2, 1.2)
+
+[node name="back wheel" type="RigidBody2D" parent="motorbike whole/motorbike" unique_id=1996721624]
+position = Vector2(-45, 25)
+physics_material_override = SubResource("PhysicsMaterial_76q2l")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="motorbike whole/motorbike/back wheel" unique_id=214967590]
+shape = SubResource("CircleShape2D_76q2l")
+
+[node name="front wheel" type="RigidBody2D" parent="motorbike whole/motorbike" unique_id=219143271]
+position = Vector2(45, 25)
+physics_material_override = SubResource("PhysicsMaterial_3okhi")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="motorbike whole/motorbike/front wheel" unique_id=1473481737]
+shape = SubResource("CircleShape2D_3okhi")
+
+[node name="pin back wheel" type="PinJoint2D" parent="motorbike whole/motorbike" unique_id=293439178]
+position = Vector2(-45, 25)
+node_a = NodePath("..")
+node_b = NodePath("../back wheel")
+softness = 0.8
+
+[node name="pin front wheel" type="PinJoint2D" parent="motorbike whole/motorbike" unique_id=1348705557]
+position = Vector2(45, 25)
+node_a = NodePath("..")
+node_b = NodePath("../front wheel")
+softness = 0.8
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=386360593]
+
+[node name="flipped text" type="Label" parent="CanvasLayer" unique_id=279461853]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -415.0
+offset_top = -290.0
+offset_right = 420.0
+offset_bottom = -240.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.8218768, 0, 0.013137481, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.87058824)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+theme_override_constants/shadow_outline_size = 5
+theme_override_font_sizes/font_size = 36
+text = "You flipped trying to get steezy! Press R to reset!"
+horizontal_alignment = 1
+vertical_alignment = 1
