@@ -8,8 +8,16 @@ extends RigidBody2D
 @onready var front_wheel: RigidBody2D = $"front wheel"
 @onready var flipped_text: Label = $"../../CanvasLayer/flipped text"
 
+@onready var pin_back: PinJoint2D = $"../pin back wheel"
+@onready var pin_front: PinJoint2D = $"../pin front wheel"
+
 var is_flipped := false
 var flipped_time := 0.0
+
+func _ready() -> void:
+	# Centra matematicamente i perni al centro esatto delle ruote all'avvio!
+	pin_back.global_position = back_wheel.global_position
+	pin_front.global_position = front_wheel.global_position
 
 func _physics_process(_delta: float) -> void:
 	var gasss := Input.get_axis("ui_left", "ui_right")
@@ -32,10 +40,6 @@ func _physics_process(_delta: float) -> void:
 		if flipped_time >= 1.0:
 			is_flipped = true
 			flipped_text.visible = true
-	else:
-		flipped_time = 0.0
-		is_flipped = false
-		flipped_text.visible = false
 
 	if is_flipped and Input.is_action_just_pressed("reset"):
 		straighten()

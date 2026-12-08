@@ -4,8 +4,8 @@
 [ext_resource type="Script" uid="uid://pfo7myt06rce" path="res://scripts/motorbike.gd" id="1_o5qli"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_o5qli"]
-radius = 15.0
-height = 150.0
+radius = 7.0
+height = 150.00003
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_76q2l"]
 friction = 1.5
@@ -21,6 +21,12 @@ bounce = 0.1
 [sub_resource type="CircleShape2D" id="CircleShape2D_3okhi"]
 radius = 20.0
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_u5qn5"]
+size = Vector2(5, 30)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3okhi"]
+size = Vector2(2.649, 57)
+
 [node name="Main" type="Node2D" unique_id=1142572074]
 
 [node name="terrain" type="StaticBody2D" parent="." unique_id=455149959]
@@ -33,78 +39,146 @@ polygon = PackedVector2Array(-47, 14, 196, 24, 232, -1, 281, -29, 381, -84, 484,
 
 [node name="Line2D" type="Line2D" parent="terrain" unique_id=396577068]
 
-[node name="motorbike whole" type="Node2D" parent="." unique_id=1123729980]
+[node name="motorbike whole" type="Node2D" parent="terrain/Line2D" unique_id=1123729980]
 
-[node name="motorbike" type="RigidBody2D" parent="motorbike whole" unique_id=1793721323]
+[node name="motorbike" type="RigidBody2D" parent="terrain/Line2D/motorbike whole" unique_id=1793721323]
 position = Vector2(108, -86)
-mass = 11.0
+collision_layer = 2
 script = ExtResource("1_o5qli")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="motorbike whole/motorbike" unique_id=1963865077]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="terrain/Line2D/motorbike whole/motorbike" unique_id=1963865077]
 rotation = 1.5707964
 scale = Vector2(1, 0.7199999)
 shape = SubResource("CapsuleShape2D_o5qli")
 
-[node name="Camera2D" type="Camera2D" parent="motorbike whole/motorbike" unique_id=720963734]
+[node name="Camera2D" type="Camera2D" parent="terrain/Line2D/motorbike whole/motorbike" unique_id=720963734]
 zoom = Vector2(1.5, 1.5)
 
-[node name="back wheel" type="RigidBody2D" parent="motorbike whole/motorbike" unique_id=1996721624]
+[node name="back wheel" type="RigidBody2D" parent="terrain/Line2D/motorbike whole/motorbike" unique_id=1996721624]
 position = Vector2(-45, 25)
+collision_layer = 2
 physics_material_override = SubResource("PhysicsMaterial_76q2l")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="motorbike whole/motorbike/back wheel" unique_id=214967590]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="terrain/Line2D/motorbike whole/motorbike/back wheel" unique_id=214967590]
 shape = SubResource("CircleShape2D_76q2l")
 
-[node name="wheel" type="Polygon2D" parent="motorbike whole/motorbike/back wheel" unique_id=962524603]
+[node name="wheel" type="Polygon2D" parent="terrain/Line2D/motorbike whole/motorbike/back wheel" unique_id=962524603]
 position = Vector2(-17, 16)
 scale = Vector2(0.46211478, 0.5311195)
 color = Color(0.0018410678, 0.0018410682, 0.0018410678, 1)
 polygon = PackedVector2Array(-6.49189, -30.125046, -4.3279266, -39.539124, 0, -48.953194, 6.4918976, -56.48446, 15.147751, -62.13291, 23.803612, -65.89854, 36.78739, -67.78135, 46.009415, -66.861595, 56.263084, -64.015724, 62.754967, -60.250084, 71.41083, -52.71884, 75.73876, -47.07038, 80.06669, -37.656303, 80.06669, -30.125046, 77.90272, -20.710968, 73.57479, -11.29689, 67.08291, -3.7656326, 58.42704, 1.8828201, 47.607216, 5.648445, 36.78739, 7.5312653, 25.967575, 5.648445, 15.147751, 1.8828201, 8.655861, -1.8828125, 2.1639633, -7.5312576, -2.1639633, -13.17971, -4.3279266, -18.828156)
 uv = PackedVector2Array(-8.317139, -29.35875, -6.2141724, -39.52307, -1.6577606, -48.98641, 2.8986664, -54.9448, 9.558044, -62.305172, 22.175827, -67.21209, 36.546066, -68.263565, 46.009415, -66.861595, 53.72026, -63.00616, 60.02916, -58.44974, 63.884598, -51.08937, 68.09053, -45.130974, 71.59544, -35.317146, 72.99742, -26.554802, 71.94594, -19.544922, 68.09053, -12.885544, 64.58559, -6.927147, 58.627182, -1.3192444, 49.163864, 0.7837219, 38.999527, 3.5876694, 29.886673, 3.5876694, 21.474838, 2.1856918, 14.114471, -1.6697388, 6.403595, -6.226158, 0.7957001, -12.184555, -5.1627045, -17.792458)
 
-[node name="rim" type="Polygon2D" parent="motorbike whole/motorbike/back wheel" unique_id=366291264]
+[node name="rim" type="Polygon2D" parent="terrain/Line2D/motorbike whole/motorbike/back wheel" unique_id=366291264]
 polygon = PackedVector2Array(1, 1, 16, 9, 17, 8, 17, 6, 3, -1, 3, -2, 2, -3, 13, -12, 12, -14, 11, -15, 1, -4, -1, -4, -7, -17, -9, -16, -10, -15, -2, -2, -2, -1, -17, 6, -17, 8, -16, 10, -1, 1, -2, 17, 0, 18, 2, 17)
 
-[node name="DRIFT THING" type="Polygon2D" parent="motorbike whole/motorbike/back wheel" unique_id=2142081963]
+[node name="DRIFT THING" type="Polygon2D" parent="terrain/Line2D/motorbike whole/motorbike/back wheel" unique_id=2142081963]
 color = Color(0.7976474, 0.14060274, 0.5299279, 1)
 polygon = PackedVector2Array(3, 2, 5, 0, 9, 2, 7, 4)
 
-[node name="front wheel" type="RigidBody2D" parent="motorbike whole/motorbike" unique_id=219143271]
+[node name="front wheel" type="RigidBody2D" parent="terrain/Line2D/motorbike whole/motorbike" unique_id=219143271]
 position = Vector2(45, 25)
+collision_layer = 2
 physics_material_override = SubResource("PhysicsMaterial_3okhi")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="motorbike whole/motorbike/front wheel" unique_id=1473481737]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="terrain/Line2D/motorbike whole/motorbike/front wheel" unique_id=1473481737]
 shape = SubResource("CircleShape2D_3okhi")
 
-[node name="wheel" type="Polygon2D" parent="motorbike whole/motorbike/front wheel" unique_id=278879628]
+[node name="wheel" type="Polygon2D" parent="terrain/Line2D/motorbike whole/motorbike/front wheel" unique_id=278879628]
 position = Vector2(-17, 16)
 scale = Vector2(0.46211478, 0.5311195)
 color = Color(0.0018410678, 0.0018410682, 0.0018410678, 1)
 polygon = PackedVector2Array(-6.49189, -30.125046, -4.3279266, -39.539124, 0, -48.953194, 6.4918976, -56.48446, 15.147751, -62.13291, 23.803612, -65.89854, 36.78739, -67.78135, 46.009415, -66.861595, 56.263084, -64.015724, 62.754967, -60.250084, 71.41083, -52.71884, 75.73876, -47.07038, 80.06669, -37.656303, 80.06669, -30.125046, 77.90272, -20.710968, 73.57479, -11.29689, 67.08291, -3.7656326, 58.42704, 1.8828201, 47.607216, 5.648445, 36.78739, 7.5312653, 25.967575, 5.648445, 15.147751, 1.8828201, 8.655861, -1.8828125, 2.1639633, -7.5312576, -2.1639633, -13.17971, -4.3279266, -18.828156)
 uv = PackedVector2Array(-8.317139, -29.35875, -6.2141724, -39.52307, -1.6577606, -48.98641, 2.8986664, -54.9448, 9.558044, -62.305172, 22.175827, -67.21209, 36.546066, -68.263565, 46.009415, -66.861595, 53.72026, -63.00616, 60.02916, -58.44974, 63.884598, -51.08937, 68.09053, -45.130974, 71.59544, -35.317146, 72.99742, -26.554802, 71.94594, -19.544922, 68.09053, -12.885544, 64.58559, -6.927147, 58.627182, -1.3192444, 49.163864, 0.7837219, 38.999527, 3.5876694, 29.886673, 3.5876694, 21.474838, 2.1856918, 14.114471, -1.6697388, 6.403595, -6.226158, 0.7957001, -12.184555, -5.1627045, -17.792458)
 
-[node name="rim" type="Polygon2D" parent="motorbike whole/motorbike/front wheel" unique_id=618458730]
+[node name="rim" type="Polygon2D" parent="terrain/Line2D/motorbike whole/motorbike/front wheel" unique_id=618458730]
 polygon = PackedVector2Array(1, 1, 16, 9, 17, 8, 17, 6, 3, -1, 3, -2, 2, -3, 13, -12, 12, -14, 11, -15, 1, -4, -1, -4, -7, -17, -9, -16, -10, -15, -2, -2, -2, -1, -17, 6, -17, 8, -16, 10, -1, 1, -2, 17, 0, 18, 2, 17)
 
-[node name="DRIFT THING" type="Polygon2D" parent="motorbike whole/motorbike/front wheel" unique_id=567914185]
+[node name="DRIFT THING" type="Polygon2D" parent="terrain/Line2D/motorbike whole/motorbike/front wheel" unique_id=567914185]
 color = Color(1, 0.7254902, 0, 1)
 polygon = PackedVector2Array(3, 2, 5, 0, 9, 2, 7, 4)
 
-[node name="pin back wheel" type="PinJoint2D" parent="motorbike whole/motorbike" unique_id=293439178]
-position = Vector2(-45, 25)
-node_a = NodePath("..")
-node_b = NodePath("../back wheel")
-softness = 0.8
-
-[node name="pin front wheel" type="PinJoint2D" parent="motorbike whole/motorbike" unique_id=1348705557]
-position = Vector2(45, 25)
-node_a = NodePath("..")
-node_b = NodePath("../front wheel")
-softness = 0.8
-
-[node name="number plate holder" type="Polygon2D" parent="motorbike whole/motorbike" unique_id=854413180]
+[node name="number plate holder" type="Polygon2D" parent="terrain/Line2D/motorbike whole/motorbike" unique_id=854413180]
 color = Color(0.2520276, 0.25202766, 0.25202763, 1)
 polygon = PackedVector2Array(-57, -4, -51, -7, -48, -7, -48, -5, -51, -5, -52, -6, -57, -3)
+
+[node name="Polygon2D" type="Polygon2D" parent="terrain/Line2D/motorbike whole/motorbike" unique_id=590471610]
+
+[node name="Polygon2D4" type="Polygon2D" parent="terrain/Line2D/motorbike whole/motorbike" unique_id=1488632811]
+color = Color(0.18717614, 0.18717614, 0.18717614, 1)
+polygon = PackedVector2Array(-48, -5, -48, -7, -51, -8, -52, -9, -36, -10, -23, -9, -12, -10, 1, -8, 15, -9, 18, -8, 21, -10, 24, -11, 27, -9, 31, -13, 29, -19, 32, -20, 33, -17, 35, -20, 36, -21, 37, -20, 37, -18, 40, -15, 42, -12, 43, -7, 53, -6, 57, -4, 53, -3, 50, -4, 41, -3, 32, 2, 29, 6, 28, 4, 31, -1, 34, -3, 28, -1, 23, 8, 15, 19, 7, 24, -10, 24, -16, 22, -20, 23, -22, 21, -19, 21, -15, 20, -19, 18, -45, 28, -48, 27, -49, 24, -47, 21, -22, 10, -24, 6, -35, -5, -41, -6)
+
+[node name="Polygon2D3" type="Polygon2D" parent="terrain/Line2D/motorbike whole/motorbike" unique_id=1952291917]
+
+[node name="Polygon2D2" type="Polygon2D" parent="terrain/Line2D/motorbike whole/motorbike" unique_id=327729163]
+
+[node name="ammortizzatore posteriore" type="RigidBody2D" parent="terrain/Line2D/motorbike whole" unique_id=943825355]
+position = Vector2(63, -61)
+collision_layer = 0
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="terrain/Line2D/motorbike whole/ammortizzatore posteriore" unique_id=1813370673]
+rotation = 0.61086524
+shape = SubResource("RectangleShape2D_u5qn5")
+
+[node name="spring back" type="DampedSpringJoint2D" parent="terrain/Line2D/motorbike whole" unique_id=1063023083]
+position = Vector2(80.00001, -85)
+rotation = 0.61086524
+node_a = NodePath("../motorbike")
+node_b = NodePath("../ammortizzatore posteriore")
+length = 30.0
+stiffness = 30.0
+
+[node name="fixing stelo" type="PinJoint2D" parent="terrain/Line2D/motorbike whole" unique_id=1600510301]
+position = Vector2(80, -85)
+node_a = NodePath("../motorbike")
+node_b = NodePath("../ammortizzatore posteriore")
+angular_limit_enabled = true
+angular_limit_lower = 0.017453292
+angular_limit_upper = 0.017453292
+
+[node name="pin back wheel" type="PinJoint2D" parent="terrain/Line2D/motorbike whole" unique_id=218660074]
+position = Vector2(63, -61)
+node_a = NodePath("../ammortizzatore posteriore")
+node_b = NodePath("../motorbike/back wheel")
+
+[node name="forcellone" type="RigidBody2D" parent="terrain/Line2D/motorbike whole" unique_id=1565855568]
+position = Vector2(147, -79)
+collision_layer = 0
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="terrain/Line2D/motorbike whole/forcellone" unique_id=123606918]
+rotation = -0.31764993
+shape = SubResource("RectangleShape2D_3okhi")
+
+[node name="fixing forcellone" type="PinJoint2D" parent="terrain/Line2D/motorbike whole" unique_id=1073799859]
+position = Vector2(141, -98)
+node_a = NodePath("../motorbike")
+node_b = NodePath("../forcellone")
+angular_limit_enabled = true
+angular_limit_lower = 0.017453292
+angular_limit_upper = 0.017453292
+
+[node name="spring front to up" type="DampedSpringJoint2D" parent="terrain/Line2D/motorbike whole" unique_id=1862059677]
+position = Vector2(147, -79)
+rotation = 2.8274333
+node_a = NodePath("../forcellone")
+node_b = NodePath("../motorbike")
+length = 20.0
+
+[node name="spring front to down" type="DampedSpringJoint2D" parent="terrain/Line2D/motorbike whole" unique_id=316809872]
+position = Vector2(147.00002, -79)
+rotation = -0.31415927
+node_a = NodePath("../motorbike")
+node_b = NodePath("../forcellone")
+length = 20.0
+rest_length = 30.0
+stiffness = 40.0
+
+[node name="pin front wheel" type="PinJoint2D" parent="terrain/Line2D/motorbike whole" unique_id=566011714]
+position = Vector2(153, -61)
+node_a = NodePath("../forcellone")
+node_b = NodePath("../motorbike/front wheel")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=386360593]
 
