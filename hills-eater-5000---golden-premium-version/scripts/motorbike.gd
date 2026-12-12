@@ -7,10 +7,10 @@ extends RigidBody2D
 
 @onready var back_wheel: RigidBody2D = $"../back wheel"
 @onready var front_wheel: RigidBody2D = $"../front wheel"
-@onready var forcellone: RigidBody2D = $"../forcellone"
+#@onready var swingarm: RigidBody2D = $"../swingarm"
 @onready var flipped_text: Label = $"../../CanvasLayer/flipped text"
 
-@onready var pin_back: PinJoint2D = $"../forcellone/pin back"
+@onready var pin_back: PinJoint2D = $"../swingarm/pin back"
 @onready var pin_front: PinJoint2D = $"pin front"
 
 var is_flipped := false

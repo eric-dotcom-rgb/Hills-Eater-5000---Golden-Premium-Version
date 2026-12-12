@@ -146,7 +146,7 @@ scale = Vector2(0.064868554, 0.0657639)
 polygon = PackedVector2Array(136.5142, 158.80212, 69.50043, -51.376938, 62.689484, -49.064087, 130.83658, 161.12035, 30.901451, -37.489082, 25.223831, -35.17089, 125.15346, 164.6109, -13.435692, -8.386627, -17.991009, -3.7182922, 121.731476, 169.28456, -45.31733, 23.119198, -48.73931, 27.792828, 119.44282, 173.9635, -74.959854, 60.497658, -79.51516, 65.16597, 117.154144, 178.64247, -97.81896, 101.42524, -98.9853, 108.45433, 115.99881, 183.32675, -112.7228, 137.70049, -115.01696, 143.55185, 114.84346, 188.01105, -125.42057, 186.88278, -125.437065, 190.39998, 144.2988, 190.49422, 144.2988, 190.49422, 145.5155, -68.6064, 143.24886, -68.61702, 142.18631, 157.65634, 104.68292, -61.76358, 99.005295, -59.445404)
 uv = PackedVector2Array(-48.74112, -19.849007, 198.13028, -20.083885, 198.59683, -30.347054, -329.85904, -30.640121, -331.51193, -19.896317)
 
-[node name="telaio" type="RigidBody2D" parent="." unique_id=198621717]
+[node name="frame" type="RigidBody2D" parent="." unique_id=198621717]
 position = Vector2(108, -86)
 collision_layer = 9
 collision_mask = 4
@@ -157,154 +157,155 @@ angular_damp = 2.5
 script = ExtResource("1_bqocc")
 wheelie_force = 6000.0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="telaio" unique_id=881347951]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="frame" unique_id=881347951]
 position = Vector2(5.315857, -8.375862)
 rotation = 1.5707964
 scale = Vector2(1, 0.7199999)
 shape = SubResource("CapsuleShape2D_o5qli")
 
-[node name="Camera2D" type="Camera2D" parent="telaio" unique_id=1497924623]
+[node name="Camera2D" type="Camera2D" parent="frame" unique_id=1497924623]
 zoom = Vector2(1.8, 1.8)
 
-[node name="number plate holder" type="Polygon2D" parent="telaio" unique_id=1165581938]
+[node name="number plate holder" type="Polygon2D" parent="frame" unique_id=1165581938]
 color = Color(0.2520276, 0.25202766, 0.25202763, 1)
 polygon = PackedVector2Array(-57, -4, -51, -7, -48, -7, -48, -5, -51, -5, -52, -6, -57, -3)
 
-[node name="bike-body" type="Polygon2D" parent="telaio" unique_id=1815767272]
+[node name="bike-body" type="Polygon2D" parent="frame" unique_id=1815767272]
 color = Color(0.18717614, 0.18717614, 0.18717614, 1)
 polygon = PackedVector2Array(-48, -5, -48, -7, -51, -8, -52, -9, -36, -10, -23, -9, -12, -10, 1, -8, 15, -9, 18, -8, 21, -10, 24, -11, 27, -9, 31, -13, 29, -19, 32, -20, 33, -17, 35, -20, 36, -21, 37, -20, 37, -18, 40, -15, 42, -12, 43, -7, 53, -6, 57, -4, 53, -3, 50, -4, 41, -3, 32, 2, 29, 6, 28, 4, 31, -1, 34, -3, 28, -1, 23, 8, 15, 19, 7, 24, -10, 24, -16, 22, -20, 23, -22, 21, -19, 21, -15, 20, -19, 18, -22, 10, -24, 6, -35, -5, -41, -6)
 
-[node name="hanblebar" type="Polygon2D" parent="telaio" unique_id=338986779]
+[node name="hanblebar" type="Polygon2D" parent="frame" unique_id=338986779]
 position = Vector2(76.83154, 4.672821)
 scale = Vector2(0.23505962, 0.4494381)
 color = Color(0.92629945, 2.5027991e-06, 1.540184e-06, 1)
 polygon = PackedVector2Array(-184.51233, -45.76689, -190.89294, -54.862167, -203.35065, -52.81317, -204.08716, -51.740692, -217.44867, -51.293777, -218.84698, -51.659424, -222.19012, -51.53807, -218.42218, -47.48088, -216.20575, -48.043457, -216.12805, -49.22171, -203.57227, -50.378876, -197.58801, -43.423706)
 
-[node name="handle" type="Polygon2D" parent="telaio" unique_id=372391036]
+[node name="handle" type="Polygon2D" parent="frame" unique_id=372391036]
 color = Color(0.14044744, 0.14044744, 0.14044744, 1)
 polygon = PackedVector2Array(26.31987, -18.124985, 26.273438, -18.25, 26.15625, -18.390625, 26.101563, -18.429688, 28.460938, -18.578125, 28.539063, -18.484375, 28.59375, -18.359375, 28.601563, -18.226563, 28.617188, -18.070313, 28.601563, -17.898438, 26.351563, -17.5, 26.390625, -17.632813, 26.390625, -17.757813, 26.375, -17.90625)
 
-[node name="suspension top" type="Polygon2D" parent="telaio" unique_id=1923090217]
+[node name="fork top" type="Polygon2D" parent="frame" unique_id=1923090217]
 position = Vector2(65.7144, 8.888348)
 scale = Vector2(0.17803785, 0.4381986)
 color = Color(0.58431375, 0, 0, 1)
 polygon = PackedVector2Array(-201.87292, -64.3909, -190.34607, -65.78812, -170.27222, -41.199158, -180.78009, -39.82779)
 uv = PackedVector2Array(-173, -48.000374, -119, -45.000374, -139, -25.000374)
 
-[node name="suspension tube" type="Polygon2D" parent="telaio" unique_id=1493242511]
+[node name="fork tube" type="Polygon2D" parent="frame" unique_id=1493242511]
 position = Vector2(69.875, 19.428532)
 scale = Vector2(0.17803785, 0.4381986)
 color = Color(0.5365332, 0.35472867, 0.030822355, 1)
 polygon = PackedVector2Array(-203.15698, -64.47624, -195.10449, -65.47496, -138.69006, 8.13913, -146.3009, 9.184998)
 uv = PackedVector2Array(-173, -48.000374, -119, -45.000374, -139, -25.000374)
 
-[node name="suspension reversed tube" type="Polygon2D" parent="telaio" unique_id=1119611691]
+[node name="fork reversed tube" type="Polygon2D" parent="frame" unique_id=1119611691]
 position = Vector2(69.11221, 19.012466)
 scale = Vector2(0.17803785, 0.4381986)
 color = Color(0.41981313, 0.41981313, 0.4198131, 1)
 polygon = PackedVector2Array(-201.19513, -64.55536, -190.68732, -65.771454, -161.0326, -27.459076, -171.16626, -26.175674)
 uv = PackedVector2Array(-173, -48.000374, -119, -45.000374, -139, -25.000374)
 
-[node name="attacco forcella" type="Marker2D" parent="telaio" unique_id=16813216]
+[node name="fork mount" type="Marker2D" parent="frame" unique_id=16813216]
 position = Vector2(34.88823, -6.3879776)
 
-[node name="attacco strut" type="Marker2D" parent="telaio" unique_id=466363214]
+[node name="shock mount" type="Marker2D" parent="frame" unique_id=466363214]
 position = Vector2(-18.549736, 11.547516)
 
-[node name="GrooveJoint2D front" type="GrooveJoint2D" parent="telaio" unique_id=2044093004]
+[node name="GrooveJoint2D front" type="GrooveJoint2D" parent="frame" unique_id=2044093004]
 position = Vector2(40.537766, 10.443939)
 rotation = -0.31415927
 node_a = NodePath("..")
-node_b = NodePath("../../stelo forcella")
+node_b = NodePath("../../fork leg")
 disable_collision = false
 length = 15.0
 initial_offset = 13.0
 
-[node name="GrooveJoint2D front2" type="GrooveJoint2D" parent="telaio" unique_id=689756333]
+[node name="GrooveJoint2D front2" type="GrooveJoint2D" parent="frame" unique_id=689756333]
 position = Vector2(42.036896, 15.133865)
 rotation = -0.31415927
 node_a = NodePath("..")
-node_b = NodePath("../../stelo forcella")
+node_b = NodePath("../../fork leg")
 disable_collision = false
 length = 10.0
 initial_offset = 8.0
 
-[node name="spring front" type="DampedSpringJoint2D" parent="telaio" unique_id=2125330119]
+[node name="spring front" type="DampedSpringJoint2D" parent="frame" unique_id=2125330119]
 position = Vector2(40.53923, 10.446838)
 rotation = -0.31415924
 scale = Vector2(0.99999994, 0.99999994)
 node_a = NodePath("..")
-node_b = NodePath("../../stelo forcella")
+node_b = NodePath("../../fork leg")
 length = 15.0
 rest_length = 15.0
 stiffness = 64.0
 
-[node name="spring back" type="DampedSpringJoint2D" parent="telaio" unique_id=526027344]
+[node name="spring back" type="DampedSpringJoint2D" parent="frame" unique_id=526027344]
 position = Vector2(-45.371456, -5.821495)
 node_a = NodePath("..")
-node_b = NodePath("../../forcellone")
+node_b = NodePath("../../swingarm")
 length = 30.0
 rest_length = 28.0
 stiffness = 50.0
 
-[node name="Pin forcellone" type="PinJoint2D" parent="telaio" unique_id=2131813666]
+[node name="swingarm pin" type="PinJoint2D" parent="frame" unique_id=2131813666]
 position = Vector2(-18.691025, 11.555374)
 node_a = NodePath("..")
-node_b = NodePath("../../forcellone")
+node_b = NodePath("../../swingarm")
 angular_limit_lower = -1.5707964
 angular_limit_upper = 1.5707964
 
-[node name="pin front" type="PinJoint2D" parent="telaio" unique_id=1205637561]
+[node name="pin front" type="PinJoint2D" parent="frame" unique_id=1205637561]
 position = Vector2(44.998657, 24.999458)
-node_a = NodePath("../../stelo forcella")
+node_a = NodePath("../../fork leg")
 node_b = NodePath("../../front wheel")
 
-[node name="stopper" type="CollisionShape2D" parent="telaio" unique_id=572442123]
+[node name="stopper" type="CollisionShape2D" parent="frame" unique_id=572442123]
 position = Vector2(-8.776611, 15.819817)
 rotation = 1.2444198
 shape = SubResource("SegmentShape2D_0wfyh")
 
-[node name="forcellone" type="RigidBody2D" parent="." unique_id=2076814939]
+[node name="swingarm" type="RigidBody2D" parent="." unique_id=2076814939]
 collision_layer = 8
 collision_mask = 4
 mass = 0.1
 
-[node name="back strut" type="Polygon2D" parent="forcellone" unique_id=897018593]
+[node name="back strut" type="Polygon2D" parent="swingarm" unique_id=897018593]
 position = Vector2(108.00001, -86.00001)
 color = Color(0.31061712, 0.31061712, 0.3106171, 1)
 polygon = PackedVector2Array(-49.08158, 23.90974, -48.95376, 23.434975, -48.82594, 22.99673, -48.6616, 22.540222, -48.442474, 22.083717, -48.24161, 21.79155, -47.949448, 21.481125, -47.639023, 21.243744, -47.27382, 21.061142, -46.884377, 20.92984, -19.18808, 8.760262, -18.125229, 8.399216, -17.342377, 8.320938, -16.637817, 8.438362, -15.93325, 8.751503, -15.502686, 9.2994995, -15.267822, 9.925774, -15.150398, 10.591202, -15.267822, 11.334908, -15.463539, 11.922043, -15.62011, 12.391754, -15.737534, 13.096313, -15.854965, 13.80088, -15.972397, 14.466301, -16.050674, 15.092583, -16.246384, 15.718864, -16.559525, 16.306, -16.833527, 16.65828, -17.107529, 16.893135, -18.046944, 17.558563, -18.986359, 17.949982, -45.05526, 28.04874, -45.53289, 28.11192, -45.994873, 28.11192, -46.3966, 27.971317, -46.798325, 27.870884, -47.119705, 27.730282, -47.461174, 27.549503, -47.882984, 27.328556, -48.164192, 27.127693, -48.425316, 26.806313, -48.686436, 26.505016, -48.8873, 26.10329, -49.027905, 25.701565, -49.128334, 25.259666, -49.148422, 24.85794, -49.168507, 24.416046)
 
-[node name="back strut piece 2" type="Polygon2D" parent="forcellone" unique_id=678378198]
+[node name="back strut piece 2" type="Polygon2D" parent="swingarm" unique_id=678378198]
 position = Vector2(82.32355, -63.29895)
 scale = Vector2(0.14024548, 0.16418457)
 color = Color(0.5704766, 0, 0.073260985, 1)
 polygon = PackedVector2Array(-159.1926, 17.004028, -159.76447, 13.7473755, -159.95511, 10.002167, -159.38324, 6.908325, -158.40765, 3.2580566, -157.4375, 0.7720032, -156.06314, -1.64505, -154.20367, -3.7167664, -151.61664, -5.1669617, 49.13733, -81.23996, 53.079346, -82.210236, 55.551453, -82.32437, 58.357666, -81.639496, 59.827576, -80.15564, 60.36212, -78.043915, 60.228516, -76.44592, 59.359863, -75.019104, 57.444275, -73.86255, -146.45117, 0.8612976, -149.09238, 2.6160583, -150.85318, 4.7050476, -151.83142, 7.0447083, -152.22272, 9.885742, -152.12488, 12.3089905, -151.75092, 14.541687)
 uv = PackedVector2Array(-154.00043, 14, -149.00043, -30, -29.000427, -47)
 
-[node name="back strut piece 3" type="Polygon2D" parent="forcellone" unique_id=414788274]
+[node name="back strut piece 3" type="Polygon2D" parent="swingarm" unique_id=414788274]
 position = Vector2(92.44909, -53.93903)
 scale = Vector2(0.14024548, 0.16418457)
 color = Color(0.38662976, 0.38662973, 0.38662973, 1)
 polygon = PackedVector2Array(-217.22424, -44.624146, -216.38864, -43.29178, -215.33023, -42.244965, -213.60333, -41.34085, -211.20798, -41.150543, -209.20255, -41.483643, -207.75421, -42.29254, -206.6958, -43.672455, -206.13876, -45.00479, -205.97165, -46.384735, -206.19446, -47.812225, -207.03006, -49.00183, -208.31125, -50.096283, -210.14957, -50.90518, -212.04355, -51.143127, -213.99329, -50.809998, -215.72015, -50.048676, -216.61145, -48.954254, -217.27994, -47.526733, -217.50275, -45.956482)
 uv = PackedVector2Array(-224.00006, -43.000374, -205.00006, -54.000374)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="forcellone" unique_id=899001774]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="swingarm" unique_id=899001774]
 light_mask = 512
 position = Vector2(73.30553, -66.238556)
 rotation = -0.36651915
 scale = Vector2(0.99999976, 0.99999976)
 shape = SubResource("RectangleShape2D_76q2l")
 
-[node name="pin back" type="PinJoint2D" parent="forcellone" unique_id=34658752]
+[node name="pin back" type="PinJoint2D" parent="swingarm" unique_id=34658752]
 position = Vector2(62.741512, -61.50157)
 node_a = NodePath("..")
 node_b = NodePath("../../back wheel")
 
-[node name="stelo forcella" type="RigidBody2D" parent="." unique_id=1193166720]
+[node name="fork leg" type="RigidBody2D" parent="." unique_id=1193166720]
 mass = 0.1
 linear_damp = 4.0
+angular_damp = 3.0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="stelo forcella" unique_id=701571323]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="fork leg" unique_id=701571323]
 light_mask = 0
 visibility_layer = 0
 position = Vector2(143.81294, -89.38102)
